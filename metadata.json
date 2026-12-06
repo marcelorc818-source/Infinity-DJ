@@ -1,0 +1,6 @@
+{
+  "name": "INFINITY DJ",
+  "description": "Consola DJ MP3 local con Auto DJ inteligente, Academia DJ, DJ Libre, formas de onda duales, crossfader y efectos en tiempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

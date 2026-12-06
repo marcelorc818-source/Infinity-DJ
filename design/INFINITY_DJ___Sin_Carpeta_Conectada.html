@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFINITY DJ — Sin Carpeta Conectada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="14a7bc90c95f1403===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#10131D',
+        'surface': '#202435',
+        'surface-recessed': '#171B2B',
+        'surface-elevated': '#2C3041',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#A0AEC0',
+        'outline': '#424658',
+        'outline-subtle': '#2C3041',
+        'primary': '#38BDF8',
+        'on-primary': '#001E2C',
+        'deck-a': '#38BDF8',
+        'on-deck-a': '#001E2C',
+        'deck-a-container': '#00354A',
+        'on-deck-a-container': '#C4E7FF',
+        'deck-b': '#A78BFA',
+        'on-deck-b': '#21005E',
+        'deck-b-container': '#381385',
+        'on-deck-b-container': '#E8DDFF',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Ubuntu"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .console-card {
+      box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.08), 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+    .console-well {
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(248, 250, 252, 0.04);
+    }
+    .console-btn-3d {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    @keyframes ambient-drift {
+      0%, 100% { transform: scale(1.02); opacity: 0.22; }
+      50% { transform: scale(1.05); opacity: 0.30; }
+    }
+    .ambient-layer {
+      animation: ambient-drift 18s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-layer { animation: none; }
+    }
+  </style>
+</head>
+<body class="relative bg-canvas text-on-surface font-body antialiased">
+  <!-- Fondo ambiental sutil con escenas musicales y viñeta oscura #10131D -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 grid grid-cols-3 gap-0 ambient-layer">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzc3bzSJ_UNTnEhaAzKruAHrS9Ci6e4B2_tywAMQrmoyFGOHHVnwxOKfexGz2qe7X4ntjaJXMkJKBBB1BTpHo-rDdLBeXlfBGwNuePAxvzBpnmGPUA_gH-YbMv79IOxKIaOC34IjCc7vxahZZrmojhnXE3PWHrlz50-y0VQh_0xi-wW40v-GC1tJyf0wYslBuk1jgvrbjMELAQEcFSeMRiadnCMfOGUZKx5OQzIwWHETesGFMdUSmPs8ml" alt class="w-full h-full object-cover object-center" data-stitch-original-src="9e782c9fc275615b===../../images/bg_concert_crowd.jpg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8_guAyJl1LvKqYsICDmiHOeeoJVLrz1J42Xa05KSESy6SCffG7ijh9TFxbb0sMB7TuTQ61uveLUP36XXo-IH1foHk4Td_WVVtNNA1OURqU0aOjSunsya_8O52z2dNCiuVGZucBRD_coDVBkYpxc8Pauw7yP4d95go--5XAoFnIMDgjBi12sjJL1si12NgPcWZtEk0EGa_6x9owbqZ8WzYzACQqw0K7Y5j9TT0GL_8bEdZfdSl" alt class="w-full h-full object-cover object-center" data-stitch-original-src="1e1b26fccad5c445===../../images/bg_dj_booth.jpg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpwWbmdUzcdviX9IQU5U4rqDQedtqGiVuHpXp6SmEVtU7V-Uvn9NFy21nhc3En_7Z0Dd4GIA32V2F9zQ3Y3rOb14xU-V5FRYU12ONEXBki6vJdTgL55whki5Dzn-saFqbCFsaokVvbvNdy15av696mjDlDQuTH5iRxXLHPhG6XKodDvA3dqDMpH9ShFajCLuy2vUpS_mAuEwlEEI1TOHClNtNbLmZOtd-dMRibMKpZ5RmlPDQnEbK3" alt class="w-full h-full object-cover object-center" data-stitch-original-src="21ef794dc91671c2===../../images/bg_dancefloor.jpg">
+    </div>
+    <div class="absolute inset-0 bg-canvas/80"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 45%, rgba(16, 19, 29, 0.35) 0%, rgba(16, 19, 29, 0.92) 85%);"></div>
+  </div>
+
+  <div class="relative z-10 min-h-screen w-full max-w-[1440px] mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- 1. BARRA SUPERIOR (Estado sin carpeta) -->
+    <header class="bg-surface border border-outline-subtle rounded-lg px-gutter-lg py-gutter-md console-card flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-11 rounded-md bg-surface-recessed border border-outline console-well flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="38" height="24" viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ribbonCyanEmpty" x1="2" y1="4" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E0F2FE"></stop>
+                <stop offset="35%" stop-color="#38BDF8"></stop>
+                <stop offset="100%" stop-color="#0284C7"></stop>
+              </linearGradient>
+              <linearGradient id="ribbonVioletEmpty" x1="22" y1="4" x2="46" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A78BFA"></stop>
+                <stop offset="60%" stop-color="#7C3AED"></stop>
+                <stop offset="100%" stop-color="#EDE9FE"></stop>
+              </linearGradient>
+              <linearGradient id="specularGlossEmpty" x1="6" y1="5" x2="42" y2="12" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"></stop>
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.1"></stop>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.55"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M13 22C7.8 22 4 18.4 4 14C4 9.6 7.8 6 13 6C18.5 6 21.6 10.6 24 14C26.4 17.4 29.5 22 35 22C40.2 22 44 18.4 44 14C44 9.6 40.2 6 35 6C29.5 6 26.4 10.6 24 14" stroke="#0B0E17" stroke-width="5.2" stroke-linecap="round"></path>
+            <path d="M24 14C21.6 10.6 18.5 6 13 6C7.8 6 4 9.6 4 14C4 18.4 7.8 22 13 22C18.5 22 21.6 17.4 24 14Z" stroke="url(#ribbonCyanEmpty)" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M24 14C26.4 17.4 29.5 22 35 22C40.2 22 44 18.4 44 14C44 9.6 40.2 6 35 6C29.5 6 26.4 10.6 24 14Z" stroke="url(#ribbonVioletEmpty)" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M13 6.6C8.5 6.6 5.2 9.2 4.8 12.6M35 6.6C39.5 6.6 42.8 9.2 43.2 12.6" stroke="url(#specularGlossEmpty)" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M21 14V11.5M24 16.5V11.5M27 15.2V12.8" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">INFINITY DJ</span>
+            <svg width="14" height="10" viewBox="0 0 20 12" fill="none" aria-hidden="true" class="opacity-80">
+              <path d="M5.5 9.5C3.3 9.5 1.5 7.9 1.5 6C1.5 4.1 3.3 2.5 5.5 2.5C7.9 2.5 9.2 4.6 10 6C10.8 7.4 12.1 9.5 14.5 9.5C16.7 9.5 18.5 7.9 18.5 6C18.5 4.1 16.7 2.5 14.5 2.5C12.1 2.5 10.8 4.6 10 6C9.2 7.4 7.9 9.5 5.5 9.5Z" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Consola MP3 local</span>
+        </div>
+      </div>
+
+      <!-- Selector de modos -->
+      <nav aria-label="Modos de mezcla">
+        <div role="tablist" aria-label="Selector de modo" class="inline-flex items-center gap-gutter-xs bg-surface-recessed p-gutter-xs rounded-md border border-outline-subtle">
+          <button role="tab" aria-selected="true" tabindex="0" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Auto DJ</span>
+          </button>
+          <button role="tab" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded text-on-surface-muted hover:text-on-surface font-label font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Academia DJ</span>
+          </button>
+          <button role="tab" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded text-on-surface-muted hover:text-on-surface font-label font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">DJ Libre</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Estado Sin Carpeta + Botón + Medidor en espera -->
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container border border-error">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder_off</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Sin carpeta conectada</span>
+        </span>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label font-medium shadow-md hover:opacity-90 active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Conectar carpeta</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm bg-surface-recessed border border-outline-subtle rounded px-gutter-md py-gutter-xs">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Master</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">-- dB · En espera</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+              <span class="w-4 h-2 rounded-sm bg-surface-elevated"></span>
+              <span class="w-4 h-2 rounded-sm bg-surface-elevated"></span>
+              <span class="w-4 h-2 rounded-sm bg-surface-elevated"></span>
+              <span class="w-4 h-2 rounded-sm bg-surface-elevated"></span>
+              <span class="w-4 h-2 rounded-sm bg-surface-elevated"></span>
+              <span class="w-4 h-2 rounded-sm bg-surface-elevated"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. FORMAS DE ONDA VACÍAS -->
+    <section aria-label="Formas de onda sin pistas" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+      <article class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded bg-deck-a-container text-on-deck-a-container font-headline text-body-sm font-bold">DECK A</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Sin pista cargada</span>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted tabular-nums">--:-- / --:--</span>
+        </div>
+        <div class="h-16 bg-surface-recessed border border-outline-subtle rounded-md flex items-center justify-center">
+          <div class="w-full h-px bg-outline mx-gutter-lg"></div>
+        </div>
+      </article>
+
+      <article class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded bg-deck-b-container text-on-deck-b-container font-headline text-body-sm font-bold">DECK B</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Sin pista cargada</span>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted tabular-nums">--:-- / --:--</span>
+        </div>
+        <div class="h-16 bg-surface-recessed border border-outline-subtle rounded-md flex items-center justify-center">
+          <div class="w-full h-px bg-outline mx-gutter-lg"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. ESTADO PRINCIPAL LIMPIO: CARPETA SIN CONECTAR / SIN PISTAS -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <!-- Deck A en espera -->
+      <section aria-label="Deck A vacío" class="lg:col-span-3 bg-surface border border-outline-subtle rounded-lg p-gutter-xl shadow-lg flex flex-col justify-between gap-gutter-lg opacity-75">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="self-start px-gutter-sm py-gutter-xs rounded bg-deck-a-container text-on-deck-a-container font-headline text-body-sm font-bold">DECK A</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-muted mt-gutter-xs">Sin pista</h2>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted tabular-nums">---.- BPM</p>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" disabled class="py-gutter-md rounded bg-surface-recessed text-on-surface-muted border border-outline-subtle font-label text-body-sm cursor-not-allowed">Play</button>
+          <button type="button" disabled class="py-gutter-md rounded bg-surface-recessed text-on-surface-muted border border-outline-subtle font-label text-body-sm cursor-not-allowed">CUE</button>
+          <button type="button" disabled class="py-gutter-md rounded bg-surface-recessed text-on-surface-muted border border-outline-subtle font-label text-body-sm cursor-not-allowed">SYNC</button>
+        </div>
+      </section>
+
+      <!-- Tarjeta central prominente: Carpeta sin conectar / sin pistas -->
+      <section aria-label="Carpeta sin conectar" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-6 bg-surface border border-outline rounded-lg p-gutter-xl shadow-lg flex flex-col items-center justify-center text-center gap-gutter-lg">
+        <div class="w-16 h-16 rounded-full bg-surface-recessed border border-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">folder_open</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm max-w-md">
+          <span role="status" class="self-center inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Carpeta sin conectar · 0 pistas</span>
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            Conecta tu carpeta de música MP3
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Selecciona una carpeta local para analizar el BPM, dibujar las formas de onda y activar Auto DJ al instante. Tus archivos nunca salen de tu equipo.
+          </p>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label font-medium shadow-md hover:opacity-90 active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">create_new_folder</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Seleccionar carpeta de MP3</span>
+        </button>
+      </section>
+
+      <!-- Deck B en espera -->
+      <section aria-label="Deck B vacío" class="lg:col-span-3 bg-surface border border-outline-subtle rounded-lg p-gutter-xl shadow-lg flex flex-col justify-between gap-gutter-lg opacity-75">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="self-start px-gutter-sm py-gutter-xs rounded bg-deck-b-container text-on-deck-b-container font-headline text-body-sm font-bold">DECK B</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-muted mt-gutter-xs">Sin pista</h2>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted tabular-nums">---.- BPM</p>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" disabled class="py-gutter-md rounded bg-surface-recessed text-on-surface-muted border border-outline-subtle font-label text-body-sm cursor-not-allowed">Play</button>
+          <button type="button" disabled class="py-gutter-md rounded bg-surface-recessed text-on-surface-muted border border-outline-subtle font-label text-body-sm cursor-not-allowed">CUE</button>
+          <button type="button" disabled class="py-gutter-md rounded bg-surface-recessed text-on-surface-muted border border-outline-subtle font-label text-body-sm cursor-not-allowed">SYNC</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. ZONA INFERIOR: BIBLIOTECA VACÍA + DJ MASTER -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <article class="lg:col-span-7 bg-surface border border-outline-subtle rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-muted" aria-hidden="true">library_music</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Biblioteca / Cola</h2>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">0 pistas disponibles</span>
+        </header>
+        <div class="bg-surface-recessed border border-outline-subtle rounded-md p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[28px] text-on-surface-muted" aria-hidden="true">music_off</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sin pistas en la biblioteca</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Conecta una carpeta de MP3 arriba para cargar y asignar canciones a Deck A o Deck B.</p>
+        </div>
+      </article>
+
+      <aside aria-label="Asistente DJ Master" class="lg:col-span-5 bg-surface border border-outline-subtle rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-deck-b" aria-hidden="true">assistant</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">DJ Master</h2>
+          </div>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated text-on-surface border border-outline-subtle font-label text-body-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+            <span>Minimizar</span>
+          </button>
+        </header>
+        <div class="bg-surface-recessed border border-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="inline-flex items-center self-start gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-deck-a-container text-on-deck-a-container font-body text-body-sm font-medium">
+            Primer paso
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            ¡Bienvenido a INFINITY DJ! Pulsa «Seleccionar carpeta de MP3» para que prepare tus primeras dos pistas y empecemos a mezclar automáticamente.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+  </div>
+
+
+</body></html>

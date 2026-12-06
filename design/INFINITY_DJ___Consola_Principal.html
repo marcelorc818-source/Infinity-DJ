@@ -1,0 +1,851 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFINITY DJ — Consola Principal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="14a7bc90c95f1403===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#10131D',
+        'surface': '#202435',
+        'surface-recessed': '#171B2B',
+        'surface-elevated': '#2C3041',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#A0AEC0',
+        'outline': '#424658',
+        'outline-subtle': '#2C3041',
+        'primary': '#38BDF8',
+        'on-primary': '#001E2C',
+        'deck-a': '#38BDF8',
+        'on-deck-a': '#001E2C',
+        'deck-a-container': '#00354A',
+        'on-deck-a-container': '#C4E7FF',
+        'deck-b': '#A78BFA',
+        'on-deck-b': '#21005E',
+        'deck-b-container': '#381385',
+        'on-deck-b-container': '#E8DDFF',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Ubuntu"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom accessible range sliders for Crossfader & Master Volume */
+    input[type="range"].dj-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].dj-slider::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 9999px;
+      background: #171B2B;
+      border: 1px solid #424658;
+    }
+    input[type="range"].dj-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 36px;
+      margin-top: -14px;
+      border-radius: 8px;
+      background: #F8FAFC;
+      border: 2px solid #38BDF8;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+    input[type="range"].dj-slider-compact::-webkit-slider-thumb {
+      width: 20px;
+      height: 24px;
+      margin-top: -8px;
+    }
+    /* Moderate 3D studio depth & tactile bevels */
+    .console-card {
+      box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.08), 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+    .console-well {
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(248, 250, 252, 0.04);
+    }
+    .console-btn-3d {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    /* Subtle functional motion for Auto DJ & active waveforms */
+    @keyframes auto-dj-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .auto-dj-dot {
+      animation: auto-dj-pulse 2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .auto-dj-dot, .ambient-layer { animation: none; }
+    }
+    @keyframes ambient-drift {
+      0%, 100% { transform: scale(1.02); opacity: 0.22; }
+      50% { transform: scale(1.05); opacity: 0.30; }
+    }
+    .ambient-layer {
+      animation: ambient-drift 18s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="relative bg-canvas text-on-surface font-body antialiased selection:bg-deck-a-container selection:text-on-deck-a-container">
+  <!-- Fondo ambiental sutil con escenas musicales y viñeta oscura #10131D -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 grid grid-cols-3 gap-0 ambient-layer">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzc3bzSJ_UNTnEhaAzKruAHrS9Ci6e4B2_tywAMQrmoyFGOHHVnwxOKfexGz2qe7X4ntjaJXMkJKBBB1BTpHo-rDdLBeXlfBGwNuePAxvzBpnmGPUA_gH-YbMv79IOxKIaOC34IjCc7vxahZZrmojhnXE3PWHrlz50-y0VQh_0xi-wW40v-GC1tJyf0wYslBuk1jgvrbjMELAQEcFSeMRiadnCMfOGUZKx5OQzIwWHETesGFMdUSmPs8ml" alt class="w-full h-full object-cover object-center" data-stitch-original-src="9e782c9fc275615b===../../images/bg_concert_crowd.jpg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8_guAyJl1LvKqYsICDmiHOeeoJVLrz1J42Xa05KSESy6SCffG7ijh9TFxbb0sMB7TuTQ61uveLUP36XXo-IH1foHk4Td_WVVtNNA1OURqU0aOjSunsya_8O52z2dNCiuVGZucBRD_coDVBkYpxc8Pauw7yP4d95go--5XAoFnIMDgjBi12sjJL1si12NgPcWZtEk0EGa_6x9owbqZ8WzYzACQqw0K7Y5j9TT0GL_8bEdZfdSl" alt class="w-full h-full object-cover object-center" data-stitch-original-src="1e1b26fccad5c445===../../images/bg_dj_booth.jpg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpwWbmdUzcdviX9IQU5U4rqDQedtqGiVuHpXp6SmEVtU7V-Uvn9NFy21nhc3En_7Z0Dd4GIA32V2F9zQ3Y3rOb14xU-V5FRYU12ONEXBki6vJdTgL55whki5Dzn-saFqbCFsaokVvbvNdy15av696mjDlDQuTH5iRxXLHPhG6XKodDvA3dqDMpH9ShFajCLuy2vUpS_mAuEwlEEI1TOHClNtNbLmZOtd-dMRibMKpZ5RmlPDQnEbK3" alt class="w-full h-full object-cover object-center" data-stitch-original-src="21ef794dc91671c2===../../images/bg_dancefloor.jpg">
+    </div>
+    <div class="absolute inset-0 bg-canvas/80"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 45%, rgba(16, 19, 29, 0.35) 0%, rgba(16, 19, 29, 0.92) 85%);"></div>
+  </div>
+
+  <div class="relative z-10 min-h-screen w-full max-w-[1440px] mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- 1. BARRA SUPERIOR -->
+    <header class="bg-surface border border-outline-subtle rounded-lg px-gutter-lg py-gutter-md console-card flex flex-wrap items-center justify-between gap-gutter-lg">
+      <!-- Logo 3D INFINITY DJ + versión plana -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-11 rounded-md bg-surface-recessed border border-outline console-well flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="38" height="24" viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ribbonCyan" x1="2" y1="4" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E0F2FE"></stop>
+                <stop offset="35%" stop-color="#38BDF8"></stop>
+                <stop offset="100%" stop-color="#0284C7"></stop>
+              </linearGradient>
+              <linearGradient id="ribbonViolet" x1="22" y1="4" x2="46" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A78BFA"></stop>
+                <stop offset="60%" stop-color="#7C3AED"></stop>
+                <stop offset="100%" stop-color="#EDE9FE"></stop>
+              </linearGradient>
+              <linearGradient id="specularGloss" x1="6" y1="5" x2="42" y2="12" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"></stop>
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.1"></stop>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.55"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Sombra base 3D -->
+            <path d="M13 22C7.8 22 4 18.4 4 14C4 9.6 7.8 6 13 6C18.5 6 21.6 10.6 24 14C26.4 17.4 29.5 22 35 22C40.2 22 44 18.4 44 14C44 9.6 40.2 6 35 6C29.5 6 26.4 10.6 24 14" stroke="#0B0E17" stroke-width="5.2" stroke-linecap="round"></path>
+            <!-- Lazo izquierdo cian 3D -->
+            <path d="M24 14C21.6 10.6 18.5 6 13 6C7.8 6 4 9.6 4 14C4 18.4 7.8 22 13 22C18.5 22 21.6 17.4 24 14Z" stroke="url(#ribbonCyan)" stroke-width="4" stroke-linecap="round"></path>
+            <!-- Lazo derecho violeta 3D -->
+            <path d="M24 14C26.4 17.4 29.5 22 35 22C40.2 22 44 18.4 44 14C44 9.6 40.2 6 35 6C29.5 6 26.4 10.6 24 14Z" stroke="url(#ribbonViolet)" stroke-width="4" stroke-linecap="round"></path>
+            <!-- Brillo cristalino superior -->
+            <path d="M13 6.6C8.5 6.6 5.2 9.2 4.8 12.6M35 6.6C39.5 6.6 42.8 9.2 43.2 12.6" stroke="url(#specularGloss)" stroke-width="1.4" stroke-linecap="round"></path>
+            <!-- Detalle sutil de onda/mezcla central -->
+            <path d="M21 14V11.5M24 16.5V11.5M27 15.2V12.8" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">INFINITY DJ</span>
+            <!-- Versión plana limpia para íconos pequeños -->
+            <svg width="14" height="10" viewBox="0 0 20 12" fill="none" aria-hidden="true" class="opacity-80">
+              <path d="M5.5 9.5C3.3 9.5 1.5 7.9 1.5 6C1.5 4.1 3.3 2.5 5.5 2.5C7.9 2.5 9.2 4.6 10 6C10.8 7.4 12.1 9.5 14.5 9.5C16.7 9.5 18.5 7.9 18.5 6C18.5 4.1 16.7 2.5 14.5 2.5C12.1 2.5 10.8 4.6 10 6C9.2 7.4 7.9 9.5 5.5 9.5Z" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Consola MP3 local</span>
+        </div>
+      </div>
+
+      <!-- Selector de modos -->
+      <nav aria-label="Modos de mezcla">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Selector de modo" class="inline-flex items-center gap-gutter-xs bg-surface-recessed p-gutter-xs rounded-md border border-outline-subtle">
+          <button role="tab" id="mode-auto" aria-selected="true" tabindex="0" data-mode="auto" class="mode-tab inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label font-medium console-btn-3d transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-2 h-2 rounded-full bg-on-primary auto-dj-dot" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Auto DJ</span>
+          </button>
+          <button role="tab" id="mode-academia" aria-selected="false" tabindex="-1" data-mode="academia" class="mode-tab inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded text-on-surface-muted hover:text-on-surface font-label font-medium transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Academia DJ</span>
+          </button>
+          <button role="tab" id="mode-libre" aria-selected="false" tabindex="-1" data-mode="libre" class="mode-tab inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded text-on-surface-muted hover:text-on-surface font-label font-medium transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">DJ Libre</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Fuente de música + Estado + Medidor Maestro -->
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <!-- Indicador discreto de fuente activa o pendiente (color + texto) -->
+        <span id="source-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success">
+          <span id="source-status-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span id="source-status-text" data-design-text-token="body-sm" class="font-body text-body-sm font-medium tabular-nums">Carpeta local · Activa (24 MP3)</span>
+        </span>
+
+        <!-- Selector único de fuente de música (Carpeta local MP3 / Google Drive) -->
+        <div class="relative">
+          <button id="source-menu-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="source-menu" onclick="toggleSourceMenu()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-elevated text-on-surface border border-outline font-label font-medium hover:border-primary active:scale-95 transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span id="source-btn-icon" class="material-symbols-outlined text-[18px] text-deck-a" aria-hidden="true">folder_open</span>
+            <span id="source-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Carpeta local (MP3)</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="source-menu" role="menu" aria-label="Elegir fuente de música" class="hidden absolute right-0 mt-gutter-xs w-72 bg-surface border border-outline rounded-md console-card p-gutter-xs z-30 flex flex-col gap-gutter-xs">
+            <button type="button" role="menuitemradio" aria-checked="true" onclick="selectMusicSource(&#39;local&#39;)" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-recessed text-on-surface border border-deck-a hover:bg-surface-elevated transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-deck-a" aria-hidden="true">folder_open</span>
+                <div class="flex flex-col items-start">
+                  <span class="font-label text-body-md text-on-surface font-medium">Carpeta local (MP3)</span>
+                  <span class="font-body text-body-sm text-on-success-container">Activa · 24 pistas</span>
+                </div>
+              </div>
+              <span id="check-local" class="material-symbols-outlined text-[18px] text-deck-a" aria-hidden="true">check</span>
+            </button>
+
+            <button type="button" role="menuitemradio" aria-checked="false" onclick="selectMusicSource(&#39;drive&#39;)" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-recessed text-on-surface border border-outline-subtle hover:border-deck-b hover:bg-surface-elevated transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-deck-b" aria-hidden="true">cloud_queue</span>
+                <div class="flex flex-col items-start">
+                  <span class="font-label text-body-md text-on-surface font-medium">Google Drive</span>
+                  <span class="font-body text-body-sm text-on-warning-container">Pendiente de conectar</span>
+                </div>
+              </div>
+              <span id="check-drive" class="material-symbols-outlined text-[18px] text-deck-b hidden" aria-hidden="true">check</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Medidor maestro compacto -->
+        <div class="flex items-center gap-gutter-sm bg-surface-recessed border border-outline-subtle rounded px-gutter-md py-gutter-xs" aria-label="Medidor maestro de salida">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Master</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success-container tabular-nums">-4.2 dB · Óptimo</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+              <span class="w-4 h-2 rounded-sm bg-success"></span>
+              <span class="w-4 h-2 rounded-sm bg-success"></span>
+              <span class="w-4 h-2 rounded-sm bg-success"></span>
+              <span class="w-4 h-2 rounded-sm bg-success"></span>
+              <span class="w-4 h-2 rounded-sm bg-success"></span>
+              <span class="w-4 h-2 rounded-sm bg-warning"></span>
+              <span class="w-4 h-2 rounded-sm bg-surface-elevated"></span>
+              <span class="w-4 h-2 rounded-sm bg-surface-elevated"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. FORMAS DE ONDA SUPERIORES -->
+    <section aria-label="Formas de onda de Decks A y B" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+      <!-- Onda Deck A (Cian) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded bg-deck-a text-on-deck-a font-headline text-body-sm font-bold">DECK A</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Midnight Horizon</span>
+          </div>
+          <div class="flex items-center gap-gutter-md font-mono text-mono-md tabular-nums">
+            <span data-design-text-token="mono-md" class="text-on-surface">01:48</span>
+            <span class="text-on-surface-muted">/</span>
+            <span data-design-text-token="mono-md" class="text-deck-a">-02:14</span>
+          </div>
+        </div>
+        <!-- Forma de onda horizontal Deck A -->
+        <div class="relative h-16 bg-surface-recessed border border-outline-subtle rounded-md overflow-hidden flex items-center px-gutter-sm gap-gutter-xs" role="img" aria-label="Forma de onda de Deck A al 45 por ciento">
+          <div class="flex-1 flex items-center justify-between gap-1 h-12">
+            <span class="w-1.5 h-4 bg-deck-a rounded-full opacity-50"></span>
+            <span class="w-1.5 h-7 bg-deck-a rounded-full opacity-60"></span>
+            <span class="w-1.5 h-10 bg-deck-a rounded-full opacity-80"></span>
+            <span class="w-1.5 h-6 bg-deck-a rounded-full opacity-70"></span>
+            <span class="w-1.5 h-11 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-8 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-12 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-7 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-9 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-5 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-11 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-10 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-6 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-12 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-8 bg-deck-a rounded-full"></span>
+            <span class="w-1.5 h-10 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-7 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-11 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-9 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-5 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-8 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-12 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-6 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-9 bg-deck-a rounded-full opacity-40"></span>
+            <span class="w-1.5 h-4 bg-deck-a rounded-full opacity-40"></span>
+          </div>
+          <!-- Cabezal de reproducción -->
+          <div class="absolute top-0 bottom-0 left-[45%] w-0.5 bg-on-surface" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <!-- Onda Deck B (Violeta) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg shadow-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded bg-deck-b text-on-deck-b font-headline text-body-sm font-bold">DECK B</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Velvet Pulse</span>
+          </div>
+          <div class="flex items-center gap-gutter-md font-mono text-mono-md tabular-nums">
+            <span data-design-text-token="mono-md" class="text-on-surface">00:00</span>
+            <span class="text-on-surface-muted">/</span>
+            <span data-design-text-token="mono-md" class="text-deck-b">-03:42</span>
+          </div>
+        </div>
+        <!-- Forma de onda horizontal Deck B -->
+        <div class="relative h-16 bg-surface-recessed border border-outline-subtle rounded-md overflow-hidden flex items-center px-gutter-sm gap-gutter-xs" role="img" aria-label="Forma de onda de Deck B lista en punto Cue">
+          <div class="flex-1 flex items-center justify-between gap-1 h-12">
+            <span class="w-1.5 h-5 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-8 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-11 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-9 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-6 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-12 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-7 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-10 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-8 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-12 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-6 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-9 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-11 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-5 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-10 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-7 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-11 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-8 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-6 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-9 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-5 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-7 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-10 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-6 bg-deck-b rounded-full"></span>
+            <span class="w-1.5 h-4 bg-deck-b rounded-full"></span>
+          </div>
+          <!-- Cabezal de reproducción en Cue -->
+          <div class="absolute top-0 bottom-0 left-3 w-0.5 bg-on-surface" aria-hidden="true"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. ZONA CENTRAL (2 DECKS + MEZCLADOR SIMPLE) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+      <!-- DECK A -->
+      <section aria-label="Deck A" class="lg:col-span-4 bg-surface border border-outline-subtle rounded-lg p-gutter-xl shadow-lg flex flex-col justify-between gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded bg-deck-a-container text-on-deck-a-container font-headline text-body-sm font-bold">DECK A</span>
+              <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">graphic_eq</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Al aire</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mt-gutter-xs">Midnight Horizon</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Nora Vale · Deep House</p>
+          </div>
+        </div>
+
+        <!-- BPM y confianza / edición -->
+        <div class="bg-surface-recessed border border-outline-subtle rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tempo</span>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span id="bpm-a-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">124.0</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">BPM</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-sm">
+            <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">BPM exacto</span>
+            </span>
+            <button type="button" onclick="adjustBpm(&#39;a&#39;, 0.5)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-elevated text-on-surface border border-outline-subtle hover:border-deck-a transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Editar BPM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Controles grandes Deck A: Play/Pause, Cue, Sync -->
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <button id="play-a" type="button" onclick="togglePlay(&#39;a&#39;)" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-lg px-gutter-md rounded-md bg-deck-a text-on-deck-a font-label font-bold shadow-md hover:opacity-90 active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">pause</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pausa</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-lg px-gutter-md rounded-md bg-surface-elevated text-on-surface border border-outline font-label font-medium hover:border-deck-a active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">CUE</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-lg px-gutter-md rounded-md bg-deck-a-container text-on-deck-a-container border border-deck-a font-label font-medium hover:opacity-90 active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">SYNC</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MEZCLADOR CENTRAL -->
+      <section aria-label="Mezclador central" class="lg:col-span-4 bg-surface border border-outline-subtle rounded-lg p-gutter-xl console-card flex flex-col justify-between gap-gutter-lg">
+        <!-- Indicador de Próxima mezcla automática inteligente -->
+        <div class="bg-surface-recessed border border-outline rounded-md p-gutter-lg console-well flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning">
+              <span class="w-2 h-2 rounded-full bg-warning auto-dj-dot" aria-hidden="true"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Auto DJ · Próxima mezcla</span>
+            </span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">en 18 s</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">
+              Siguiente en cola: <span class="text-deck-b">Velvet Pulse</span>
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Compatible en ritmo y energía (124 BPM) · Transición suave sin cortes bruscos
+            </p>
+            <div class="w-full h-2 bg-surface-elevated rounded-full overflow-hidden mt-gutter-xs" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso hacia la próxima mezcla automática">
+              <div class="h-full w-[65%] bg-primary rounded-full"></div>
+            </div>
+          </div>
+
+          <button id="manual-override-btn" type="button" onclick="toggleManualMode()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-elevated text-on-surface border border-outline font-label font-medium hover:border-primary active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pan_tool</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tomar control manual (DJ Libre)</span>
+          </button>
+        </div>
+
+        <!-- Crossfader horizontal amplio -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deck-a font-bold">DECK A</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Crossfader</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deck-b font-bold">DECK B</span>
+          </div>
+          <div class="bg-surface-recessed border border-outline-subtle rounded-md px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs">
+            <input id="crossfader" type="range" min="0" max="100" value="20" aria-label="Crossfader entre Deck A y Deck B" class="dj-slider w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <div class="flex items-center justify-between text-on-surface-muted font-mono text-mono-sm tabular-nums pt-gutter-xs" aria-hidden="true">
+              <span>100% A</span>
+              <span>50 / 50</span>
+              <span>100% B</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Volumen Maestro -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <label for="master-volume" data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Volumen maestro</label>
+            <span id="master-vol-label" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">82%</span>
+          </div>
+          <input id="master-volume" type="range" min="0" max="100" value="82" oninput="document.getElementById(&#39;master-vol-label&#39;).textContent = this.value + &#39;%&#39;" class="dj-slider dj-slider-compact w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        </div>
+      </section>
+
+      <!-- DECK B -->
+      <section aria-label="Deck B" class="lg:col-span-4 bg-surface border border-outline-subtle rounded-lg p-gutter-xl shadow-lg flex flex-col justify-between gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded bg-deck-b-container text-on-deck-b-container font-headline text-body-sm font-bold">DECK B</span>
+              <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">hourglass_top</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">En espera</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mt-gutter-xs">Velvet Pulse</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Kaelo &amp; Sol · Nu Disco</p>
+          </div>
+        </div>
+
+        <!-- BPM y confianza / edición -->
+        <div class="bg-surface-recessed border border-outline-subtle rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tempo</span>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span id="bpm-b-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">124.0</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">BPM</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-sm">
+            <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_fix_high</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">BPM estimado</span>
+            </span>
+            <button type="button" onclick="adjustBpm(&#39;b&#39;, 0.5)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-elevated text-on-surface border border-outline-subtle hover:border-deck-b transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Editar BPM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Controles grandes Deck B: Play/Pause, Cue, Sync -->
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <button id="play-b" type="button" onclick="togglePlay(&#39;b&#39;)" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-lg px-gutter-md rounded-md bg-deck-b text-on-deck-b font-label font-bold shadow-md hover:opacity-90 active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reproducir</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-lg px-gutter-md rounded-md bg-surface-elevated text-on-surface border border-outline font-label font-medium hover:border-deck-b active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">CUE</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-lg px-gutter-md rounded-md bg-surface-elevated text-on-surface border border-outline font-label font-medium hover:border-deck-b active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">SYNC</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. ZONA INFERIOR -->
+    <!-- Fila corta de acciones rápidas + pads -->
+    <section aria-label="Acciones rápidas y pads de sonido" class="bg-surface border border-outline-subtle rounded-lg px-gutter-xl py-gutter-md shadow-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label font-bold shadow-md hover:opacity-90 active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Mezclar ahora</span>
+        </button>
+
+        <button type="button" aria-pressed="false" onclick="toggleFx(this)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-elevated text-on-surface border border-outline font-label font-medium hover:border-primary active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">equalizer</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Filtro</span>
+        </button>
+
+        <button type="button" aria-pressed="false" onclick="toggleFx(this)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-elevated text-on-surface border border-outline font-label font-medium hover:border-primary active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">surround_sound</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Eco / Reverb</span>
+        </button>
+
+        <button type="button" aria-pressed="false" onclick="toggleFx(this)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-elevated text-on-surface border border-outline font-label font-medium hover:border-primary active:scale-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">repeat</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Loop</span>
+        </button>
+      </div>
+
+      <!-- Pads rápidos -->
+      <div class="flex items-center gap-gutter-sm" role="group" aria-label="Pads de efectos rápidos">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mr-gutter-xs">Pads:</span>
+        <button type="button" class="px-gutter-lg py-gutter-md rounded bg-surface-recessed text-on-surface border border-outline hover:border-deck-a active:scale-95 font-label text-label-lg transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Riser</span>
+        </button>
+        <button type="button" class="px-gutter-lg py-gutter-md rounded bg-surface-recessed text-on-surface border border-outline hover:border-deck-b active:scale-95 font-label text-label-lg transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Drum</span>
+        </button>
+        <button type="button" class="px-gutter-lg py-gutter-md rounded bg-surface-recessed text-on-surface border border-outline hover:border-warning active:scale-95 font-label text-label-lg transition duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Horn</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Paneles inferiores: Biblioteca/Cola (Izquierda) + DJ Master (Derecha) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Panel Inferior Izquierdo: Biblioteca / Cola -->
+      <article class="lg:col-span-7 bg-surface border border-outline-subtle rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">library_music</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Biblioteca / Cola</h2>
+          </div>
+
+          <div class="relative flex-1 max-w-xs">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="Buscar título, artista o BPM..." aria-label="Buscar en biblioteca musical" class="w-full pl-9 pr-gutter-md py-gutter-xs rounded bg-surface-recessed border border-outline-subtle text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </header>
+
+        <!-- Lista de pistas MP3 -->
+        <div class="flex flex-col divide-y divide-outline-subtle bg-surface-recessed border border-outline-subtle rounded-md">
+          <!-- Fila 1 -->
+          <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Solaris Groove</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Dario Vance · House</span>
+            </div>
+            <div class="flex items-center gap-gutter-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">125.0 BPM</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">04:12</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" class="px-gutter-md py-gutter-xs rounded bg-deck-a-container text-on-deck-a-container border border-deck-a font-label text-body-sm font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Asignar a A</button>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded bg-deck-b-container text-on-deck-b-container border border-deck-b font-label text-body-sm font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Asignar a B</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila 2 -->
+          <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Neon Cumbia (Club Mix)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Los Sónicos · Electrónica Latina</span>
+            </div>
+            <div class="flex items-center gap-gutter-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">122.0 BPM</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">03:38</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" class="px-gutter-md py-gutter-xs rounded bg-deck-a-container text-on-deck-a-container border border-deck-a font-label text-body-sm font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Asignar a A</button>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded bg-deck-b-container text-on-deck-b-container border border-deck-b font-label text-body-sm font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Asignar a B</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila 3 -->
+          <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Aurora Boreal</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Elena K · Melodic Tech</span>
+            </div>
+            <div class="flex items-center gap-gutter-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">126.0 BPM</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">04:55</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" class="px-gutter-md py-gutter-xs rounded bg-deck-a-container text-on-deck-a-container border border-deck-a font-label text-body-sm font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Asignar a A</button>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded bg-deck-b-container text-on-deck-b-container border border-deck-b font-label text-body-sm font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Asignar a B</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Panel Inferior Derecho: DJ Master -->
+      <aside aria-label="Asistente DJ Master" class="lg:col-span-5 bg-surface border border-outline-subtle rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-deck-b" aria-hidden="true">assistant</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">DJ Master</h2>
+          </div>
+          <button id="toggle-dj-master" type="button" onclick="toggleDjMaster()" aria-expanded="true" aria-controls="dj-master-body" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated text-on-surface border border-outline-subtle hover:border-primary font-label text-body-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_less</span>
+            <span id="dj-master-toggle-label">Minimizar</span>
+          </button>
+        </header>
+
+        <div id="dj-master-body" class="flex flex-col gap-gutter-md">
+          <div class="bg-surface-recessed border border-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center self-start gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-deck-a-container text-on-deck-a-container font-body text-body-sm font-medium">
+              Consejo activo · Auto DJ
+            </span>
+            <p id="dj-master-tip" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              Ambas pistas comparten 124.0 BPM. En 18 segundos iniciaré un cruce suave hacia Deck B, o pulsa «Mezclar ahora» si quieres adelantar el cambio.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-on-success-container mt-0.5" aria-hidden="true">check_circle</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Usa <strong class="text-on-surface">Filtro</strong> antes de la transición para suavizar los graves de salida.
+              </p>
+            </div>
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-deck-b mt-0.5" aria-hidden="true">keyboard</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Navegación rápida: <strong class="text-on-surface">Tab</strong> para moverte entre controles y <strong class="text-on-surface">Espacio</strong> para Play/Pausa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+  </div>
+
+  <script>
+    // Mode switching with keyboard & DJ Master contextual tips
+    const modeTips = {
+      auto: 'Ambas pistas comparten 124.0 BPM. En 18 segundos iniciaré un cruce suave hacia Deck B, o pulsa «Mezclar ahora» si quieres adelantar el cambio.',
+      academia: 'Modo Academia activo: pulsa SYNC en Deck B para igualar el tempo y mueve lentamente el crossfader hacia el centro cuando escuches el bombo.',
+      libre: 'Control total en DJ Libre: ajusta el crossfader, dispara Loops o combina Eco/Reverb a tu ritmo sin transiciones automáticas.'
+    };
+
+    document.querySelectorAll('.mode-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.classList.remove('bg-primary', 'text-on-primary');
+          t.classList.add('text-on-surface-muted');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        tab.classList.add('bg-primary', 'text-on-primary');
+        tab.classList.remove('text-on-surface-muted');
+        const tipEl = document.getElementById('dj-master-tip');
+        if (tipEl && modeTips[tab.dataset.mode]) {
+          tipEl.textContent = modeTips[tab.dataset.mode];
+        }
+      });
+    });
+
+    function togglePlay(deck) {
+      const btn = document.getElementById('play-' + deck);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const label = btn.querySelector('[data-design-text-token="label-lg"]');
+      const isPlaying = icon.textContent.trim() === 'pause';
+      icon.textContent = isPlaying ? 'play_arrow' : 'pause';
+      label.textContent = isPlaying ? 'Reproducir' : 'Pausa';
+    }
+
+    function adjustBpm(deck, delta) {
+      const el = document.getElementById('bpm-' + deck + '-val');
+      const current = parseFloat(el.textContent) || 124.0;
+      el.textContent = (current + delta).toFixed(1);
+    }
+
+    function toggleFx(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      btn.classList.toggle('bg-primary', !pressed);
+      btn.classList.toggle('text-on-primary', !pressed);
+      btn.classList.toggle('bg-surface-elevated', pressed);
+      btn.classList.toggle('text-on-surface', pressed);
+    }
+
+    function toggleDjMaster() {
+      const body = document.getElementById('dj-master-body');
+      const btn = document.getElementById('toggle-dj-master');
+      const label = document.getElementById('dj-master-toggle-label');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isHidden = body.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      label.textContent = isHidden ? 'Mostrar' : 'Minimizar';
+      icon.textContent = isHidden ? 'expand_more' : 'expand_less';
+    }
+
+    function toggleManualMode() {
+      document.getElementById('mode-libre').click();
+    }
+
+    function toggleSourceMenu() {
+      const menu = document.getElementById('source-menu');
+      const btn = document.getElementById('source-menu-btn');
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function selectMusicSource(source) {
+      const badge = document.getElementById('source-status-badge');
+      const statusIcon = document.getElementById('source-status-icon');
+      const statusText = document.getElementById('source-status-text');
+      const btnIcon = document.getElementById('source-btn-icon');
+      const btnLabel = document.getElementById('source-btn-label');
+      const checkLocal = document.getElementById('check-local');
+      const checkDrive = document.getElementById('check-drive');
+
+      if (source === 'local') {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success';
+        statusIcon.textContent = 'check_circle';
+        statusText.textContent = 'Carpeta local · Activa (24 MP3)';
+        btnIcon.textContent = 'folder_open';
+        btnIcon.className = 'material-symbols-outlined text-[18px] text-deck-a';
+        btnLabel.textContent = 'Carpeta local (MP3)';
+        checkLocal.classList.remove('hidden');
+        checkDrive.classList.add('hidden');
+      } else {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning';
+        statusIcon.textContent = 'cloud_off';
+        statusText.textContent = 'Google Drive · Pendiente de conectar';
+        btnIcon.textContent = 'cloud_queue';
+        btnIcon.className = 'material-symbols-outlined text-[18px] text-deck-b';
+        btnLabel.textContent = 'Google Drive';
+        checkLocal.classList.add('hidden');
+        checkDrive.classList.remove('hidden');
+      }
+      document.getElementById('source-menu').classList.add('hidden');
+      document.getElementById('source-menu-btn').setAttribute('aria-expanded', 'false');
+    }
+  </script>
+
+
+</body></html>
